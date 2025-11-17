@@ -1,0 +1,30 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('git-clone') {
+            steps {
+                git branch: 'main', url: 'https://github.com/shoebahmebkhan/python.git'
+            }
+        }
+
+        stage('list-content') {
+            steps {
+                sh 'ls'
+            }
+        }
+
+        stage('wait for 10 sec') {
+            steps {
+                sh 'sleep 10'
+            }
+        }
+
+        stage('run') {
+            steps {
+                echo 'Hello World'
+                sh 'python3 app.py'
+            }
+        }
+    }
+}
